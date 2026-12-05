@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#030303">
-  <meta name="description" content="Piyush Arya — Mechanical Engineering student at IIT Jodhpur, researcher and AI builder.">
+  <meta name="description" content="Piyush Arya — Mechanical Engineer, Researcher and AI Builder at IIT Jodhpur.">
   <title>Piyush Arya | Engineer, Researcher & Builder</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +19,7 @@
       --muted: #929198;
       --line: #252529;
       --accent: #8799ff;
-      --panel: #101012;
-      --nav-height: 56px;
+      --nav-bg: rgba(18,18,20,.94);
     }
 
     * {
@@ -27,9 +27,9 @@
     }
 
     html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
       background: var(--bg);
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -41,16 +41,11 @@
       font-size: 16px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    a {
-      color: inherit;
-    }
-
-    button {
-      font: inherit;
-    }
+    a { color: inherit; }
+    button { font: inherit; }
 
     a:focus-visible,
     button:focus-visible,
@@ -78,12 +73,13 @@
 
     .section {
       padding-top: clamp(85px, 12vw, 155px);
+      scroll-margin-top: 100px;
     }
 
     .eyebrow {
       color: var(--muted);
-      font-size: 0.73rem;
-      letter-spacing: 0.16em;
+      font-size: .73rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
     }
 
@@ -91,7 +87,7 @@
       max-width: 900px;
       margin-top: 18px;
       font-size: clamp(2.8rem, 7vw, 5.8rem);
-      letter-spacing: -0.025em;
+      letter-spacing: -.025em;
     }
 
     .section-intro {
@@ -101,12 +97,12 @@
       font-size: clamp(1rem, 2vw, 1.15rem);
     }
 
-    /* Navigation */
+    /* NAVIGATION */
 
     .nav {
       position: fixed;
       z-index: 1000;
-      top: calc(12px + env(safe-area-inset-top, 0px));
+      top: max(12px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -116,12 +112,12 @@
       width: max-content;
       max-width: calc(100% - 24px);
       padding: 6px;
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,.14);
       border-radius: 999px;
-      background: rgba(18,18,20,0.88);
+      background: var(--nav-bg);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
-      box-shadow: 0 8px 35px rgba(0,0,0,0.25);
+      box-shadow: 0 8px 35px rgba(0,0,0,.3);
     }
 
     .nav a {
@@ -134,28 +130,30 @@
       color: var(--muted);
       text-decoration: none;
       white-space: nowrap;
-      font-size: 0.85rem;
-      transition: background 0.2s ease, color 0.2s ease;
+      font-size: .85rem;
+      transition: background .2s ease, color .2s ease;
     }
 
     .nav a:hover {
       color: var(--ink);
-      background: rgba(255,255,255,0.07);
+      background: rgba(255,255,255,.08);
     }
 
-    .nav a.talk {
+    /* Only the currently selected section is highlighted. */
+    .nav a.active {
       background: var(--ink);
       color: #050505;
     }
 
-    /* Hero */
+    /* HERO */
 
     .hero {
       position: relative;
       display: flex;
+      min-height: 100vh;
       min-height: 100svh;
       align-items: flex-end;
-      padding-top: 135px;
+      padding-top: 150px;
       padding-bottom: clamp(55px, 8vh, 95px);
       overflow: visible;
     }
@@ -167,18 +165,11 @@
       content: "";
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
       background-size: 64px 64px;
       -webkit-mask-image: radial-gradient(ellipse at 70% 35%, #000 5%, transparent 72%);
       mask-image: radial-gradient(ellipse at 70% 35%, #000 5%, transparent 72%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 1000px);
-      margin-inline: auto;
     }
 
     .hero-meta {
@@ -191,8 +182,8 @@
       justify-content: space-between;
       gap: 16px;
       color: var(--muted);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-size: .68rem;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
 
@@ -208,13 +199,15 @@
       flex: 0 0 8px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 14px rgba(135,153,255,0.5);
+      box-shadow: 0 0 14px rgba(135,153,255,.5);
     }
 
-    /*
-      Important: the name lines intentionally have no overflow:hidden.
-      This prevents the large serif letters from being cut off.
-    */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1000px);
+      margin-inline: auto;
+    }
 
     .hero h1 {
       display: block;
@@ -223,19 +216,19 @@
       padding: 0 0 8px;
       overflow: visible;
       font-size: clamp(5rem, 14vw, 11rem);
-      line-height: 0.98;
-      letter-spacing: -0.045em;
+      line-height: .98;
+      letter-spacing: -.045em;
     }
 
-    .hero h1 .name-line {
+    .name-line {
       display: block;
       width: fit-content;
       max-width: 100%;
-      padding: 0.02em 0 0.12em;
+      padding: .02em 0 .12em;
       overflow: visible;
     }
 
-    .hero h1 .surname {
+    .surname {
       color: var(--accent);
       font-style: italic;
     }
@@ -260,12 +253,12 @@
       align-items: center;
       justify-content: center;
       padding: 11px 22px;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,.25);
       border-radius: 999px;
       color: var(--ink);
       text-decoration: none;
-      font-size: 0.9rem;
-      transition: 0.2s ease;
+      font-size: .9rem;
+      transition: .2s ease;
     }
 
     .pill:hover {
@@ -279,7 +272,7 @@
       color: #050505;
     }
 
-    /* Highlights */
+    /* HIGHLIGHTS */
 
     .proof {
       display: grid;
@@ -310,11 +303,11 @@
       display: block;
       margin-top: 8px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: .85rem;
       line-height: 1.5;
     }
 
-    /* About */
+    /* ABOUT */
 
     .three {
       display: grid;
@@ -332,17 +325,15 @@
       border-left: 1px solid var(--line);
     }
 
-    .three h3 {
-      font-size: 2rem;
-    }
+    .three h3 { font-size: 2rem; }
 
     .three p {
       margin: 12px 0 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: .95rem;
     }
 
-    /* Projects */
+    /* PROJECTS */
 
     .tabs {
       display: flex;
@@ -359,8 +350,8 @@
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.2s ease;
+      font-size: .9rem;
+      transition: .2s ease;
     }
 
     .tabs button:hover {
@@ -374,9 +365,7 @@
       color: #030303;
     }
 
-    .work-list {
-      border-top: 1px solid var(--line);
-    }
+    .work-list { border-top: 1px solid var(--line); }
 
     .project {
       display: grid;
@@ -395,13 +384,14 @@
     .project h3 {
       font-size: clamp(1.8rem, 3vw, 2.7rem);
       line-height: 1.12;
+      overflow-wrap: anywhere;
     }
 
     .project-date {
       margin-top: 12px;
       color: var(--muted);
-      font-size: 0.7rem;
-      letter-spacing: 0.13em;
+      font-size: .7rem;
+      letter-spacing: .13em;
       text-transform: uppercase;
     }
 
@@ -417,29 +407,23 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: .76rem;
     }
 
     .project ul {
       margin: 0;
       padding-left: 19px;
       color: #cfcdc8;
-      font-size: 0.95rem;
+      font-size: .95rem;
     }
 
-    .project li {
-      margin-bottom: 10px;
-    }
+    .project li { margin-bottom: 10px; }
 
-    .project.hidden {
-      display: none;
-    }
+    .project.hidden { display: none; }
 
-    /* Experience */
+    /* EXPERIENCE */
 
-    .timeline {
-      margin-top: 48px;
-    }
+    .timeline { margin-top: 48px; }
 
     .timeline-item {
       display: grid;
@@ -455,8 +439,8 @@
 
     .timeline-date {
       color: var(--muted);
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
+      font-size: .76rem;
+      letter-spacing: .1em;
       text-transform: uppercase;
     }
 
@@ -467,7 +451,7 @@
     .role {
       margin: 7px 0 13px;
       color: var(--accent);
-      font-size: 0.95rem;
+      font-size: .95rem;
     }
 
     .timeline-item ul {
@@ -476,24 +460,18 @@
       color: #cfcdc8;
     }
 
-    .timeline-item li {
-      margin-bottom: 9px;
-    }
+    .timeline-item li { margin-bottom: 9px; }
 
-    /* Skills */
+    /* SKILLS */
 
-    .skills-list {
-      margin-top: 42px;
-    }
+    .skills-list { margin-top: 42px; }
 
     details {
       padding: 22px 0;
       border-top: 1px solid var(--line);
     }
 
-    details:last-child {
-      border-bottom: 1px solid var(--line);
-    }
+    details:last-child { border-bottom: 1px solid var(--line); }
 
     summary {
       display: flex;
@@ -506,21 +484,17 @@
       font-size: clamp(1.6rem, 3vw, 2.25rem);
     }
 
-    summary::-webkit-details-marker {
-      display: none;
-    }
+    summary::-webkit-details-marker { display: none; }
 
     summary::after {
       content: "+";
       color: var(--muted);
       font-family: "DM Sans", sans-serif;
       font-size: 1.5rem;
-      transition: transform 0.2s ease;
+      transition: transform .2s ease;
     }
 
-    details[open] summary::after {
-      transform: rotate(45deg);
-    }
+    details[open] summary::after { transform: rotate(45deg); }
 
     details p {
       max-width: 720px;
@@ -549,11 +523,9 @@
       font-weight: 500;
     }
 
-    /* Contact */
+    /* CONTACT */
 
-    .contact {
-      padding-bottom: 70px;
-    }
+    .contact { padding-bottom: 70px; }
 
     .contact h2 {
       max-width: none;
@@ -569,7 +541,7 @@
       font-size: clamp(1.5rem, 4vw, 2.6rem);
       text-decoration: none;
       overflow-wrap: anywhere;
-      transition: color 0.2s ease;
+      transition: color .2s ease;
     }
 
     .email:hover {
@@ -577,9 +549,7 @@
       color: var(--accent);
     }
 
-    .contact-links {
-      margin-top: 32px;
-    }
+    .contact-links { margin-top: 32px; }
 
     footer {
       display: flex;
@@ -590,15 +560,13 @@
       padding-top: 22px;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: .84rem;
     }
 
-    /* Tablet */
+    /* TABLET */
 
     @media (max-width: 850px) {
-      .proof {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .proof { grid-template-columns: repeat(2, 1fr); }
 
       .proof-item:nth-child(3) {
         padding-left: 0;
@@ -614,9 +582,7 @@
         gap: 15px;
       }
 
-      .project ul {
-        grid-column: 2;
-      }
+      .project ul { grid-column: 2; }
 
       .timeline-item {
         grid-template-columns: 145px minmax(0, 1fr);
@@ -624,70 +590,50 @@
       }
     }
 
-    /* Mobile */
+    /* MOBILE */
 
     @media (max-width: 600px) {
-      html {
-        scroll-padding-top: 90px;
-      }
+      html { scroll-padding-top: 90px; }
 
-      body {
-        font-size: 15px;
-      }
+      body { font-size: 15px; }
 
-      .container {
-        width: calc(100% - 40px);
-      }
+      .container { width: calc(100% - 40px); }
 
       .nav {
-        top: calc(10px + env(safe-area-inset-top, 0px));
-        width: max-content;
+        top: max(10px, env(safe-area-inset-top));
         max-width: calc(100% - 20px);
-        justify-content: flex-start;
         gap: 1px;
         padding: 5px;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-      }
-
-      .nav::-webkit-scrollbar {
-        display: none;
       }
 
       .nav a {
-        flex: 0 0 auto;
+        flex: 0 1 auto;
         min-height: 39px;
-        padding: 8px 11px;
-        font-size: 0.77rem;
+        padding: 8px clamp(8px, 2.5vw, 12px);
+        font-size: clamp(.68rem, 2.5vw, .78rem);
       }
 
       .hero {
-        min-height: 90svh;
         min-height: 90vh;
+        min-height: 90svh;
         padding-top: 145px;
         padding-bottom: 65px;
       }
 
       .hero-meta {
         top: 95px;
-        font-size: 0.58rem;
-        letter-spacing: 0.09em;
+        font-size: .58rem;
+        letter-spacing: .09em;
       }
 
-      .hero-meta span:last-child {
-        text-align: right;
-      }
+      .hero-meta span:last-child { text-align: right; }
 
       .hero h1 {
-        font-size: clamp(4.5rem, 19vw, 7rem);
+        font-size: clamp(4.2rem, 19vw, 7rem);
         line-height: 1;
-        letter-spacing: -0.045em;
       }
 
-      .hero h1 .name-line {
-        padding-bottom: 0.14em;
-      }
+      .name-line { padding-bottom: .14em; }
 
       .hero-description {
         margin-top: 18px;
@@ -698,53 +644,35 @@
       .pill {
         min-height: 45px;
         padding: 10px 17px;
-        font-size: 0.84rem;
+        font-size: .84rem;
       }
 
-      .proof {
-        grid-template-columns: 1fr 1fr;
-      }
+      .proof { grid-template-columns: 1fr 1fr; }
 
-      .proof-item {
-        padding: 23px 12px 23px 0;
-      }
+      .proof-item { padding: 23px 12px 23px 0; }
 
-      .proof-item + .proof-item {
-        padding-left: 14px;
-      }
+      .proof-item + .proof-item { padding-left: 14px; }
 
-      .proof-item:nth-child(3) {
-        padding-left: 0;
-      }
+      .proof-item:nth-child(3) { padding-left: 0; }
 
-      .proof strong {
-        font-size: 2.35rem;
-      }
+      .proof strong { font-size: 2.35rem; }
 
-      .proof span {
-        font-size: 0.76rem;
-      }
+      .proof span { font-size: .76rem; }
 
-      .section {
-        padding-top: 90px;
-      }
+      .section { padding-top: 90px; }
 
       .section-title {
         font-size: clamp(2.65rem, 11vw, 4rem);
       }
 
-      .section-intro {
-        font-size: 1rem;
-      }
+      .section-intro { font-size: 1rem; }
 
       .three {
         grid-template-columns: 1fr;
         margin-top: 35px;
       }
 
-      .three-item {
-        padding: 22px 0;
-      }
+      .three-item { padding: 22px 0; }
 
       .three-item + .three-item {
         padding-left: 0;
@@ -752,9 +680,7 @@
         border-top: 1px solid var(--line);
       }
 
-      .three h3 {
-        font-size: 1.8rem;
-      }
+      .three h3 { font-size: 1.8rem; }
 
       .tabs {
         gap: 7px;
@@ -764,7 +690,7 @@
       .tabs button {
         min-height: 42px;
         padding: 8px 13px;
-        font-size: 0.8rem;
+        font-size: .8rem;
       }
 
       .project {
@@ -773,23 +699,17 @@
         padding: 30px 0;
       }
 
-      .project-number {
-        font-size: 1.1rem;
-      }
+      .project-number { font-size: 1.1rem; }
 
-      .project h3 {
-        font-size: 2rem;
-      }
+      .project h3 { font-size: 2rem; }
 
       .project ul {
         grid-column: 1;
         padding-left: 19px;
-        font-size: 0.91rem;
+        font-size: .91rem;
       }
 
-      .project li {
-        margin-bottom: 12px;
-      }
+      .project li { margin-bottom: 12px; }
 
       .timeline {
         margin-top: 32px;
@@ -801,55 +721,41 @@
         padding: 28px 0;
       }
 
-      .timeline-item h3 {
-        font-size: 1.9rem;
-      }
+      .timeline-item h3 { font-size: 1.9rem; }
 
-      .timeline-item ul {
-        font-size: 0.92rem;
-      }
+      .timeline-item ul { font-size: .92rem; }
 
       .wins li {
         flex-direction: column;
         gap: 3px;
-        font-size: 0.92rem;
+        font-size: .92rem;
       }
 
-      .wins strong {
-        min-width: 0;
-      }
+      .wins strong { min-width: 0; }
 
-      .contact {
-        padding-bottom: 45px;
-      }
+      .contact { padding-bottom: 45px; }
 
       .contact h2 {
         font-size: clamp(3rem, 12vw, 5rem);
       }
 
-      .email {
-        font-size: clamp(1.45rem, 6vw, 2rem);
-      }
+      .email { font-size: clamp(1.4rem, 6vw, 2rem); }
 
       footer {
         margin-top: 65px;
-        font-size: 0.75rem;
+        font-size: .75rem;
       }
     }
 
     @media (max-width: 360px) {
       .nav a {
-        padding-inline: 9px;
-        font-size: 0.72rem;
+        padding-inline: 7px;
+        font-size: .67rem;
       }
 
-      .hero h1 {
-        font-size: 4.3rem;
-      }
+      .hero h1 { font-size: 4.1rem; }
 
-      .hero-meta {
-        font-size: 0.53rem;
-      }
+      .hero-meta { font-size: .52rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -857,8 +763,8 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -866,17 +772,14 @@
 
 <body>
 
-  <!-- Navigation -->
   <nav class="nav" aria-label="Main navigation">
-    <a href="#work">Work</a>
-    <a href="#journey">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact" class="talk">Let's talk</a>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#journey" data-nav="journey">Experience</a>
+    <a href="#skills" data-nav="skills">Skills</a>
+    <a href="#contact" data-nav="contact">Let's talk</a>
   </nav>
 
-  <!-- Hero -->
   <header class="hero container" id="top">
-
     <div class="hero-meta">
       <span class="availability">
         <span class="availability-dot"></span>
@@ -903,24 +806,20 @@
     </div>
   </header>
 
-  <!-- Highlights -->
   <div class="container">
     <div class="proof">
       <div class="proof-item">
         <strong>96.75%</strong>
         <span>UAV modal deformation reduced in ANSYS</span>
       </div>
-
       <div class="proof-item">
         <strong>Top 10</strong>
         <span>Of 1,500 teams, Caterpillar Tech Challenge 2026</span>
       </div>
-
       <div class="proof-item">
         <strong>212,992</strong>
         <span>Stop records searched by RailConnect</span>
       </div>
-
       <div class="proof-item">
         <strong>95%+</strong>
         <span>Efficiency in power-electronics design</span>
@@ -928,15 +827,11 @@
     </div>
   </div>
 
-  <!-- About -->
   <section class="section container" id="about">
     <div class="eyebrow">01 / The person behind the work</div>
-
     <h2 class="section-title">
-      Machines are the starting point.
-      <em>Intelligence</em> is the point.
+      Machines are the starting point. <em>Intelligence</em> is the point.
     </h2>
-
     <p class="section-intro">
       I'm a mechanical engineering student at IIT Jodhpur who moves
       between structural simulation, electric-vehicle power systems,
@@ -947,37 +842,22 @@
     <div class="three">
       <div class="three-item">
         <h3>Design</h3>
-        <p>
-          ANSYS, SolidWorks, Creo and AutoCAD for structures,
-          drawings, tolerances and bills of materials.
-        </p>
+        <p>ANSYS, SolidWorks, Creo and AutoCAD for structures, drawings, tolerances and bills of materials.</p>
       </div>
-
       <div class="three-item">
         <h3>Simulate</h3>
-        <p>
-          MATLAB and Simulink for converters, solar tracking
-          and nonlinear plate dynamics.
-        </p>
+        <p>MATLAB and Simulink for converters, solar tracking and nonlinear plate dynamics.</p>
       </div>
-
       <div class="three-item">
         <h3>Build with AI</h3>
-        <p>
-          Python, LangChain, RAG and agents that turn large
-          datasets and documents into answers.
-        </p>
+        <p>Python, LangChain, RAG and agents that turn large datasets and documents into answers.</p>
       </div>
     </div>
   </section>
 
-  <!-- Work -->
   <section class="section container" id="work">
     <div class="eyebrow">02 / Selected work</div>
-
-    <h2 class="section-title">
-      Ideas are a start. This is the <em>work.</em>
-    </h2>
+    <h2 class="section-title">Ideas are a start. This is the <em>work.</em></h2>
 
     <div class="tabs" role="group" aria-label="Filter projects">
       <button type="button" data-filter="all" aria-pressed="true">All work</button>
@@ -989,234 +869,126 @@
 
       <article class="project" data-category="ai">
         <div class="project-number">01</div>
-
         <div>
           <h3>RailConnect: AI Railway Route Finder</h3>
           <div class="project-date">July 2026 – October 2026</div>
           <div class="tags">
-            <span>Python</span>
-            <span>LangChain</span>
-            <span>Gemini</span>
-            <span>RAG</span>
+            <span>Python</span><span>LangChain</span><span>Gemini</span><span>RAG</span>
           </div>
         </div>
-
         <ul>
-          <li>
-            Built a route-planning platform over 212,992 stop records,
-            10,855 trains and 8,608 station codes.
-          </li>
-          <li>
-            Supports direct journeys and up to two interchanges,
-            evaluated across 450+ test cases with under 15-second
-            p95 latency for connecting-train searches.
-          </li>
-          <li>
-            Integrated a Gemini-powered assistant using function
-            calling and RAG for train search, PNR and seat-availability
-            queries, weekly journey checks and Tatkal booking assistance.
-          </li>
+          <li>Built a route-planning platform over 212,992 stop records, 10,855 trains and 8,608 station codes.</li>
+          <li>Supports direct journeys and up to two interchanges, evaluated across 450+ test cases with under 15-second p95 latency for connecting-train searches.</li>
+          <li>Integrated a Gemini-powered assistant using function calling and RAG for train search, PNR and seat-availability queries, weekly journey checks and Tatkal booking assistance.</li>
         </ul>
       </article>
 
       <article class="project" data-category="ai">
         <div class="project-number">02</div>
-
         <div>
           <h3>Multi-Agent Research &amp; Document Q&amp;A</h3>
           <div class="project-date">March 2025 – June 2025</div>
           <div class="tags">
-            <span>LangChain</span>
-            <span>ChromaDB</span>
-            <span>Gemini</span>
-            <span>Tavily</span>
+            <span>LangChain</span><span>ChromaDB</span><span>Gemini</span><span>Tavily</span>
           </div>
         </div>
-
         <ul>
-          <li>
-            Developed multi-agent workflows to retrieve web sources,
-            extract webpage content, generate structured reports
-            and evaluate output quality using LLMs.
-          </li>
-          <li>
-            Built a RAG pipeline with ChromaDB, Gemini embeddings
-            and PyMuPDF for multi-document PDF question answering,
-            conversation history and page-level citations.
-          </li>
+          <li>Developed multi-agent workflows to retrieve web sources, extract webpage content, generate structured reports and evaluate output quality using LLMs.</li>
+          <li>Built a RAG pipeline with ChromaDB, Gemini embeddings and PyMuPDF for multi-document PDF question answering, conversation history and page-level citations.</li>
         </ul>
       </article>
 
       <article class="project" data-category="eng">
         <div class="project-number">03</div>
-
         <div>
           <h3>Fixed-Wing UAV for Optical Surveillance</h3>
           <div class="project-date">January 2025 – May 2025</div>
           <div class="tags">
-            <span>UAV</span>
-            <span>Avionics</span>
-            <span>Integration</span>
+            <span>UAV</span><span>Avionics</span><span>Integration</span>
           </div>
         </div>
-
         <ul>
-          <li>
-            Designed a 1.8 kg aircraft with a 1.6 m wingspan,
-            carbon-fiber-reinforced foam wings, U-tail and BLDC propulsion.
-          </li>
-          <li>
-            Integrated Matek F411 avionics, BN-880 GPS,
-            5600 mAh 4S Li-ion battery and a 5.8 GHz, 600 mW
-            video link.
-          </li>
-          <li>
-            Validated the aircraft through flight tests and presented
-            the UAV to Indian Army officers at IIT Jodhpur.
-          </li>
+          <li>Designed a 1.8 kg aircraft with a 1.6 m wingspan, carbon-fiber-reinforced foam wings, U-tail and BLDC propulsion.</li>
+          <li>Integrated Matek F411 avionics, BN-880 GPS, 5600 mAh 4S Li-ion battery and a 5.8 GHz, 600 mW video link.</li>
+          <li>Validated the aircraft through flight tests and presented the UAV to Indian Army officers at IIT Jodhpur.</li>
         </ul>
       </article>
 
       <article class="project" data-category="eng">
         <div class="project-number">04</div>
-
         <div>
           <h3>Bidirectional DC–DC Converter for EVs</h3>
           <div class="project-date">August 2024 – November 2024</div>
           <div class="tags">
-            <span>MATLAB</span>
-            <span>Simulink</span>
-            <span>Power Electronics</span>
+            <span>MATLAB</span><span>Simulink</span><span>Power Electronics</span>
           </div>
         </div>
-
         <ul>
-          <li>
-            Modeled a MOSFET-based 400 V ↔ 48 V converter
-            with PWM switching across Buck, Boost and Buck–Boost modes.
-          </li>
-          <li>
-            Achieved above 95% conversion efficiency and ±2%
-            voltage regulation, with approximately 5-second settling time.
-          </li>
-          <li>
-            Explored applications in regenerative braking,
-            vehicle-to-grid and vehicle-to-vehicle power transfer.
-          </li>
+          <li>Modeled a MOSFET-based 400 V ↔ 48 V converter with PWM switching across Buck, Boost and Buck–Boost modes.</li>
+          <li>Achieved above 95% conversion efficiency and ±2% voltage regulation, with approximately 5-second settling time.</li>
+          <li>Explored applications in regenerative braking, vehicle-to-grid and vehicle-to-vehicle power transfer.</li>
         </ul>
       </article>
 
       <article class="project" data-category="eng">
         <div class="project-number">05</div>
-
         <div>
           <h3>Maximum Power Point Tracking System</h3>
           <div class="project-date">January 2024 – April 2024</div>
           <div class="tags">
-            <span>Simulink</span>
-            <span>Solar Energy</span>
+            <span>Simulink</span><span>Solar Energy</span>
           </div>
         </div>
-
         <ul>
-          <li>
-            Developed an adaptive MPPT algorithm for a 12 V,
-            150–200 W photovoltaic module.
-          </li>
-          <li>
-            Evaluated performance across irradiance levels of
-            200–1000 W/m² and temperatures of 15–45 °C.
-          </li>
-          <li>
-            Achieved up to 95% tracking efficiency in simulation
-            under dynamic operating conditions.
-          </li>
+          <li>Developed an adaptive MPPT algorithm for a 12 V, 150–200 W photovoltaic module.</li>
+          <li>Evaluated performance across irradiance levels of 200–1000 W/m² and temperatures of 15–45 °C.</li>
+          <li>Achieved up to 95% tracking efficiency in simulation under dynamic operating conditions.</li>
         </ul>
       </article>
 
     </div>
   </section>
 
-  <!-- Experience -->
   <section class="section container" id="journey">
     <div class="eyebrow">03 / Experience &amp; research</div>
-
-    <h2 class="section-title">
-      Where I've <em>applied</em> it.
-    </h2>
+    <h2 class="section-title">Where I've <em>applied</em> it.</h2>
 
     <div class="timeline">
 
       <article class="timeline-item">
-        <div class="timeline-date">
-          May – June 2026<br>Delhi, India
-        </div>
-
+        <div class="timeline-date">May – June 2026<br>Delhi, India</div>
         <div>
           <h3>Euler Motors Pvt. Ltd.</h3>
           <div class="role">Engineering Intern</div>
           <ul>
-            <li>
-              Processed 150+ engineering drawings for HiLoad (3W),
-              Storm (4W) and Hurricane (4W), covering parts,
-              assemblies, tolerances and BOMs.
-            </li>
-            <li>
-              Benchmarked BIW structures across 10+ vehicles
-              and used a CNN to detect and categorize 55+
-              automotive parts.
-            </li>
+            <li>Processed 150+ engineering drawings for HiLoad (3W), Storm (4W) and Hurricane (4W), covering parts, assemblies, tolerances and BOMs.</li>
+            <li>Benchmarked BIW structures across 10+ vehicles and used a CNN to detect and categorize 55+ automotive parts.</li>
           </ul>
         </div>
       </article>
 
       <article class="timeline-item">
-        <div class="timeline-date">
-          2025 – 2026<br>IIT Jodhpur
-        </div>
-
+        <div class="timeline-date">2025 – 2026<br>IIT Jodhpur</div>
         <div>
           <h3>Soft Active Materials and Structures Laboratory</h3>
           <div class="role">Undergraduate Researcher</div>
           <ul>
-            <li>
-              Developed a nonlinear magneto-mechanical model of
-              functionally graded hard-magnetic soft plates using
-              Gent hyperelasticity and power-law gradation.
-            </li>
-            <li>
-              Derived governing equations using the Euler–Lagrange
-              formulation and studied three material inhomogeneity ratios.
-            </li>
-            <li>
-              Co-authored research presented at COPEN 14 (2026).
-            </li>
+            <li>Developed a nonlinear magneto-mechanical model of functionally graded hard-magnetic soft plates using Gent hyperelasticity and power-law gradation.</li>
+            <li>Derived governing equations using the Euler–Lagrange formulation and studied three material inhomogeneity ratios.</li>
+            <li>Co-authored research presented at COPEN 14 (2026).</li>
           </ul>
         </div>
       </article>
 
       <article class="timeline-item">
-        <div class="timeline-date">
-          June – July 2025<br>Remote
-        </div>
-
+        <div class="timeline-date">June – July 2025<br>Remote</div>
         <div>
           <h3>Indiflo Pvt. Ltd.</h3>
           <div class="role">Project Trainee Intern</div>
           <ul>
-            <li>
-              Reduced UAV modal deformation by 96.75%,
-              from 80 mm to 2.6 mm, through 5–6 ANSYS iterations.
-            </li>
-            <li>
-              Optimized stiffness across the first 10 modes
-              below 20 Hz.
-            </li>
-            <li>
-              Evaluated a Clark Y wing with 2.2 m span,
-              approximately 50 mm wingtip deflection and
-              58.86 N thrust requirement.
-            </li>
+            <li>Reduced UAV modal deformation by 96.75%, from 80 mm to 2.6 mm, through 5–6 ANSYS iterations.</li>
+            <li>Optimized stiffness across the first 10 modes below 20 Hz.</li>
+            <li>Evaluated a Clark Y wing with 2.2 m span, approximately 50 mm wingtip deflection and 58.86 N thrust requirement.</li>
           </ul>
         </div>
       </article>
@@ -1224,128 +996,66 @@
     </div>
   </section>
 
-  <!-- Skills and achievements -->
   <section class="section container" id="skills">
     <div class="eyebrow">04 / Toolkit &amp; milestones</div>
-
-    <h2 class="section-title">
-      Tools I <em>reach</em> for.
-    </h2>
+    <h2 class="section-title">Tools I <em>reach</em> for.</h2>
 
     <div class="skills-list">
-
       <details open>
         <summary>Programming &amp; AI / ML</summary>
-        <p>
-          Python, C, C++, SQL, Machine Learning, Deep Learning,
-          NumPy, Pandas, PyTorch and Scikit-learn.
-        </p>
+        <p>Python, C, C++, SQL, Machine Learning, Deep Learning, NumPy, Pandas, PyTorch and Scikit-learn.</p>
       </details>
 
       <details>
         <summary>Data &amp; Visualization</summary>
-        <p>
-          Excel, Tableau, Power BI, data cleaning,
-          statistical analysis and data visualization.
-        </p>
+        <p>Excel, Tableau, Power BI, data cleaning, statistical analysis and data visualization.</p>
       </details>
 
       <details>
         <summary>CAE &amp; Engineering Design</summary>
-        <p>
-          ANSYS, modal analysis, structural analysis, SolidWorks,
-          Creo, AutoCAD, engineering drawings, tolerances and BOMs.
-        </p>
+        <p>ANSYS, modal analysis, structural analysis, SolidWorks, Creo, AutoCAD, engineering drawings, tolerances and BOMs.</p>
       </details>
 
       <details>
         <summary>Modeling &amp; Development Tools</summary>
-        <p>
-          MATLAB, Simulink, Git, GitHub, Jupyter Notebook,
-          VS Code, Google Colab, MySQL and 3D printing.
-        </p>
+        <p>MATLAB, Simulink, Git, GitHub, Jupyter Notebook, VS Code, Google Colab, MySQL and 3D printing.</p>
       </details>
 
       <details>
         <summary>Relevant Coursework</summary>
-        <p>
-          Introduction to Machine Learning, Data Structures and
-          Algorithms, Business Management, Scientific Computation
-          and Thermodynamics.
-        </p>
+        <p>Introduction to Machine Learning, Data Structures and Algorithms, Business Management, Scientific Computation and Thermodynamics.</p>
       </details>
-
     </div>
 
     <ul class="wins">
-      <li>
-        <strong>Caterpillar Tech Challenge 2026</strong>
-        Top 10 out of 1,500 teams in a national technology challenge.
-      </li>
-
-      <li>
-        <strong>Sam Manekshaw Centre</strong>
-        Invited to present a UAV system to Indian Army officers at IIT Jodhpur.
-      </li>
-
-      <li>
-        <strong>The Product Club</strong>
-        Core Member, Board of Co-Curricular Affairs, IIT Jodhpur.
-      </li>
-
-      <li>
-        <strong>Aaftab '25</strong>
-        Assistant Head, Public Relations, IIT Jodhpur's literature fest.
-      </li>
-
-      <li>
-        <strong>JEE Advanced</strong>
-        Ranked in the top 1% of over one million candidates.
-      </li>
-
-      <li>
-        <strong>Education</strong>
-        B.Tech Mechanical Engineering, IIT Jodhpur · CGPA 8.02 · 2023–2027.
-      </li>
+      <li><strong>Caterpillar Tech Challenge 2026</strong><span>Top 10 out of 1,500 teams in a national technology challenge.</span></li>
+      <li><strong>Sam Manekshaw Centre</strong><span>Invited to present a UAV system to Indian Army officers at IIT Jodhpur.</span></li>
+      <li><strong>The Product Club</strong><span>Core Member, Board of Co-Curricular Affairs, IIT Jodhpur.</span></li>
+      <li><strong>Aaftab '25</strong><span>Assistant Head, Public Relations, IIT Jodhpur's literature fest.</span></li>
+      <li><strong>JEE Advanced</strong><span>Ranked in the top 1% of over one million candidates.</span></li>
+      <li><strong>Education</strong><span>B.Tech Mechanical Engineering, IIT Jodhpur · CGPA 8.02 · 2023–2027.</span></li>
     </ul>
   </section>
 
-  <!-- Contact -->
   <section class="section contact container" id="contact">
     <div class="eyebrow">05 / Contact</div>
+    <h2 class="section-title">Let's build <em>something.</em></h2>
 
-    <h2 class="section-title">
-      Let's build <em>something.</em>
-    </h2>
-
-    <a class="email" href="mailto:par305065@gmail.com">
-      par305065@gmail.com
-    </a>
+    <a class="email" href="mailto:par305065@gmail.com">par305065@gmail.com</a>
 
     <div class="actions contact-links">
-      <a
-        class="pill"
-        href="https://www.linkedin.com/in/piyush-arya-033b06225/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >LinkedIn</a>
-
-      <a
-        class="pill"
-        href="https://github.com/Piyushrya"
-        target="_blank"
-        rel="noopener noreferrer"
-      >GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/piyush-arya-033b06225/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="pill" href="https://github.com/Piyushrya" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
 
     <footer>
-      <span>© 2026 Piyush Arya</span>
+      <span>© <span id="year">2026</span> Piyush Arya</span>
       <span>Mechanical Engineering · AI · Data</span>
     </footer>
   </section>
 
   <script>
-    // Project category filters
+    // PROJECT FILTERS
     const filterButtons = document.querySelectorAll("[data-filter]");
     const projects = document.querySelectorAll(".project");
 
@@ -1362,21 +1072,72 @@
 
         projects.forEach((project) => {
           const category = project.dataset.category;
-          const shouldShow =
-            selected === "all" || category === selected;
-
-          project.classList.toggle("hidden", !shouldShow);
+          const visible = selected === "all" || category === selected;
+          project.classList.toggle("hidden", !visible);
         });
       });
     });
 
-    // Close mobile navigation after selecting a section
-    document.querySelectorAll(".nav a").forEach((link) => {
-      link.addEventListener("click", () => {
-        // Native anchor navigation is retained.
-        // No scroll-lock or menu state is used.
+    // NAVIGATION: highlight the section currently being viewed.
+    const navLinks = document.querySelectorAll(".nav a[data-nav]");
+    const observedSections = ["work", "journey", "skills", "contact"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    function setActiveLink(id) {
+      navLinks.forEach(link => {
+        const active = link.dataset.nav === id;
+        link.classList.toggle("active", active);
+
+        if (active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        const visibleEntries = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleEntries.length) {
+          setActiveLink(visibleEntries[0].target.id);
+        }
+      }, {
+        root: null,
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: [0, 0.1, 0.25, 0.5]
+      });
+
+      observedSections.forEach(section => sectionObserver.observe(section));
+    }
+
+    // Anchor navigation: close over no menu and keep native browser history.
+    navLinks.forEach(link => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+
+        event.preventDefault();
+
+        const top = target.getBoundingClientRect().top + window.scrollY - 90;
+
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth"
+        });
+
+        history.replaceState(null, "", link.getAttribute("href"));
       });
     });
+
+    // Automatically update the copyright year.
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
 </body>
